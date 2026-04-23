@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garage X Classics — Curadoria Automotiva Premium</title>
+
+  <!-- ── Fontes Google ─────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ── Bootstrap 5.3 (CSS) ──────────────────────────────────── -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- ── Bootstrap Icons ───────────────────────────────────────── -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <!-- ── Estilos do projeto ────────────────────────────────────── -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       TOPBAR
+  ═══════════════════════════════════════════════════════════════ -->
+  <div id="topbar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span><i class="bi bi-truck me-2"></i>Frete grátis para compras acima de R$ 1.500</span>
+      <span class="d-none d-md-inline">
+        Seg–Sex: 09h–18h &nbsp;|&nbsp;
+        <a href="tel:+5511999999999">(11) 99999-9999</a>
+      </span>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════════════════════ -->
+  <nav id="main-navbar" class="navbar">
+    <div class="container d-flex align-items-center justify-content-between gap-3">
+
+      <a class="navbar-brand-gx" href="#">
+        GARAGE<span>X</span>&nbsp;CLASSICS
+      </a>
+
+      <ul class="nav-menu d-none d-lg-flex">
+        <li class="active"><a href="#">Home</a></li>
+        <li><a href="#linha-section">Linhas</a></li>
+        <li><a href="#categories">Categorias</a></li>
+        <li><a href="#compat-section">Por Carro</a></li>
+        <li><a href="#projeto-section">Meu Projeto</a></li>
+        <li><a href="#faq-section">FAQ Técnico</a></li>
+        <li><a href="#footer">Contato</a></li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+
+        <div class="nav-search-wrap d-none d-xl-flex">
+          <i class="bi bi-search"></i>
+          <input type="text" placeholder="Buscar peças, modelos...">
+        </div>
+
+        <a href="#" class="nav-icon" aria-label="Minha conta"><i class="bi bi-person"></i></a>
+
+        <a href="#" class="nav-icon" id="wishlist-nav" aria-label="Minha wishlist"><i class="bi bi-heart"></i><span class="badge-dot" id="wish-dot" style="display:none"></span></a>
+
+        <a href="#" class="nav-icon" id="cart-nav-icon" aria-label="Abrir carrinho"><i class="bi bi-bag"></i></a>
+
+        <!-- Hamburguer abre filtros offcanvas no mobile (UX: filtros em offcanvas) -->
+        <button class="navbar-toggler d-lg-none" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+          <i class="bi bi-list" style="color:var(--silver)"></i>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       OFFCANVAS — Menu lateral mobile (UX: filtros em offcanvas, não poluem tela)
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="offcanvas offcanvas-start offcanvas-gx" tabindex="-1" id="mobileMenu">
+    <div class="offcanvas-header">
+      <span class="navbar-brand-gx" style="padding:0;font-size:1.4rem">GARAGE<span>X</span></span>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="offcanvas-search">
+        <div class="offcanvas-search-wrap">
+          <i class="bi bi-search" style="color:var(--muted)"></i>
+          <input type="text" placeholder="Buscar peças, modelos...">
+        </div>
+      </div>
+
+      <!-- Filtro rápido por linha (UX: filtros offcanvas mobile) -->
+      <div class="offcanvas-filter-title">FILTRAR POR LINHA</div>
+      <div class="offcanvas-filter-chips">
+        <button class="filter-chip active" onclick="filterMobile('retro',this)"><i class="bi bi-clock-history"></i>Retrô</button>
+        <button class="filter-chip" onclick="filterMobile('premium',this)"><i class="bi bi-gem"></i>Premium</button>
+        <button class="filter-chip" onclick="filterMobile('sport',this)"><i class="bi bi-lightning"></i>Esportivo</button>
+      </div>
+
+      <a class="offcanvas-nav-link" href="#"><i class="bi bi-house"></i>Home</a>
+      <a class="offcanvas-nav-link" href="#linha-section"  data-bs-dismiss="offcanvas"><i class="bi bi-layers"></i>Linhas Visuais</a>
+      <a class="offcanvas-nav-link" href="#categories"     data-bs-dismiss="offcanvas"><i class="bi bi-grid"></i>Categorias</a>
+      <a class="offcanvas-nav-link" href="#car-search"     data-bs-dismiss="offcanvas"><i class="bi bi-car-front"></i>Buscar por Carro</a>
+      <a class="offcanvas-nav-link" href="#projeto-section" data-bs-dismiss="offcanvas"><i class="bi bi-tools"></i>Meu Projeto</a>
+      <a class="offcanvas-nav-link" href="#compat-section" data-bs-dismiss="offcanvas"><i class="bi bi-check-circle"></i>Compatibilidade</a>
+      <a class="offcanvas-nav-link" href="#faq-section"    data-bs-dismiss="offcanvas"><i class="bi bi-question-circle"></i>FAQ Técnico</a>
+      <a class="offcanvas-nav-link" href="#"><i class="bi bi-telephone"></i>Contato</a>
+      <div style="padding:20px 24px;border-top:1px solid var(--border);margin-top:8px">
+        <a href="#linha-section" class="btn-gx-primary w-100 text-center" style="display:block" data-bs-dismiss="offcanvas">Explorar Catálogo</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       HERO — Foco único: uma imagem forte + CTA claro (UX: hero com foco único)
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="hero">
+    <div id="hero-bg"></div>
+    <div id="hero-grid-overlay"></div>
+
+    <div class="container position-relative" id="hero-content">
+      <div class="row">
+        <div class="col-lg-7">
+          <span class="hero-eyebrow">Curadoria Automotiva Premium</span>
+          <h1 class="hero-headline">
+            PEÇAS COM<br>
+            ALMA <span class="accent">ESPORTIVA</span>
+          </h1>
+          <p class="hero-sub">
+            Curadoria automotiva para quem valoriza desempenho, história e acabamento. Do motor ao detalhe final.
+          </p>
+
+          <!-- CTA principal único e claro (UX: CTA claro, botões grandes e contrastados) -->
+          <div class="hero-cta-block">
+            <a href="#linha-section" class="btn-gx-hero-primary">
+              <i class="bi bi-grid me-2"></i>Explorar Catálogo
+            </a>
+            <a href="#car-search" class="btn-gx-hero-ghost">
+              <i class="bi bi-car-front me-2"></i>Buscar por Carro
+            </a>
+          </div>
+
+          <!-- Seletor de linha compacto abaixo dos CTAs -->
+          <div class="hero-selector mt-4">
+            <span class="hero-selector-label">Linha:</span>
+            <button class="hero-selector-btn active" data-linha="retro">
+              <i class="bi bi-clock-history me-1"></i>Retrô
+            </button>
+            <button class="hero-selector-btn" data-linha="premium">
+              <i class="bi bi-gem me-1"></i>Premium
+            </button>
+            <button class="hero-selector-btn" data-linha="sport">
+              <i class="bi bi-lightning me-1"></i>Esportivo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats laterais — desktop only -->
+      <div class="hero-stats d-none d-lg-flex">
+        <div class="hero-stat">
+          <div class="num">500<span style="color:var(--red)">+</span></div>
+          <div class="lbl">Peças em estoque</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">12</div>
+          <div class="lbl">Anos de curadoria</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">98<span style="color:var(--red)">%</span></div>
+          <div class="lbl">Clientes satisfeitos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       BENEFÍCIOS — Strip de confiança (UX: seção de confiança)
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="benefits">
+    <div class="container-fluid px-0">
+      <div class="row g-0">
+        <div class="col-12 col-md-3">
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="bi bi-shield-check"></i></div>
+            <div>
+              <p class="benefit-title">Peças Autenticadas</p>
+              <p class="benefit-desc">Procedência verificada em cada item</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-3">
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="bi bi-truck"></i></div>
+            <div>
+              <p class="benefit-title">Entrega Especializada</p>
+              <p class="benefit-desc">Embalagem técnica para peças delicadas</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-3">
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="bi bi-tools"></i></div>
+            <div>
+              <p class="benefit-title">Suporte Técnico</p>
+              <p class="benefit-desc">Especialistas em clássicos esportivos</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-3">
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="bi bi-arrow-counterclockwise"></i></div>
+            <div>
+              <p class="benefit-title">30 Dias de Garantia</p>
+              <p class="benefit-desc">Devolução sem burocracia</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       BUSCA POR CARRO
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="car-search">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <span class="section-label">Compatibilidade garantida</span>
+          <h2 class="section-title">BUSQUE POR<br>SEU CLÁSSICO</h2>
+          <div class="divider-red"></div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8;max-width:360px">
+            Encontre peças compatíveis com o seu modelo. Selecionamos cada item pensando na
+            compatibilidade exata com os clássicos mais amados do Brasil e do mundo.
+          </p>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="car-search-box">
+            <p class="car-search-title">ENCONTRE PEÇAS PARA O SEU CARRO</p>
+            <div class="car-search-row">
+              <div class="car-select-group">
+                <label>Marca</label>
+                <select id="select-marca">
+                  <option value="">Selecionar marca</option>
+                  <option>Chevrolet</option>
+                  <option>Volkswagen</option>
+                  <option>Ford</option>
+                  <option>Dodge</option>
+                  <option>Alfa Romeo</option>
+                  <option>Fiat</option>
+                </select>
+              </div>
+              <div class="car-select-group">
+                <label>Modelo</label>
+                <select id="select-modelo">
+                  <option value="">Selecionar modelo</option>
+                </select>
+              </div>
+              <div class="car-select-group">
+                <label>Ano</label>
+                <select id="select-ano">
+                  <option value="">Qualquer ano</option>
+                  <option value="1960-1969">1960–1969</option>
+                  <option value="1970-1979">1970–1979</option>
+                  <option value="1980-1989">1980–1989</option>
+                  <option value="1990-1999">1990–1999</option>
+                </select>
+              </div>
+              <div>
+                <label style="visibility:hidden;display:block">.</label>
+                <button id="btn-buscar-carro" class="btn-gx-primary btn-large" style="white-space:nowrap"><i class="bi bi-search me-2"></i>Buscar</button>
+              <div style="margin-top:8px"><button onclick="resetCarSearch()" class="btn-gx-ghost" style="font-size:11px;padding:6px 14px;opacity:.7">Limpar filtro</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       LINHA VISUAL — Tabs + Cards consistentes (UX: cards consistentes, altura igual)
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="linha-section">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-3">
+        <div>
+          <span class="section-label">Escolha seu estilo</span>
+          <h2 class="section-title">EXPLORE AS LINHAS</h2>
+          <div class="divider-red mb-0"></div>
+        </div>
+      </div>
+
+      <div class="linha-tabs">
+        <button class="linha-tab active retro"  data-tab="retro">
+          <i class="bi bi-clock-history"></i>Linha Retrô
+        </button>
+        <button class="linha-tab premium"       data-tab="premium">
+          <i class="bi bi-gem"></i>Linha Premium
+        </button>
+        <button class="linha-tab sport"         data-tab="sport">
+          <i class="bi bi-lightning-charge"></i>Linha Esportiva
+        </button>
+      </div>
+
+      <!-- ─ PAINEL: LINHA RETRÔ ─ -->
+      <div class="linha-panel active" id="panel-retro">
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="linha-card retro h-100" data-product-id="prod-kit-carburador-weber">
+              <span class="linha-badge retro">Retrô</span>
+              <div class="linha-card-img"><img src="img/Carburador weber.png" alt="Kit Carburador" loading="lazy"></div>
+              <div class="linha-card-body">
+                <p class="linha-card-cat">Restauração</p>
+                <h3 class="linha-card-name">Kit Carburador Weber</h3>
+                <!-- Resumo visual por peça (UX: nome, cat, preço, compat) -->
+                <div class="linha-card-compat"><i class="bi bi-check-circle-fill"></i>Opala · Maverick · F100</div>
+                <div class="linha-card-foot">
+                  <span class="linha-card-price">R$ 2.349</span>
+                  <div class="linha-card-btns">
+                    <button class="btn-linha-buy" onclick="addToCart(this.closest('[data-product-id]').dataset.productId, this.closest('.linha-card').querySelector('.linha-card-name').textContent, this.closest('.linha-card').querySelector('.linha-card-price').textContent, this.closest('.linha-card').querySelector('img').src)">Comprar</button>
+                    <button class="btn-linha-wish" onclick="toggleWish(this)" aria-label="Adicionar à wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="linha-card retro h-100" data-product-id="prod-espelhos-retro">
+              <span class="linha-badge retro">Retrô</span>
+              <div class="linha-card-img"><img src="img/FarolVintage.png" alt="Volante" loading="lazy"></div>
+              <div class="linha-card-body">
+                <p class="linha-card-cat">Cromados</p>
+                <h3 class="linha-card-name">Espelhos Retrovisores Clássicos</h3>
+                <div class="linha-card-compat"><i class="bi bi-check-circle-fill"></i>Fusca · Kombi · Variant</div>
+                <div class="linha-card-foot">
+                  <span class="linha-card-price">R$ 890</span>
+                  <div class="linha-card-btns">
+                    <button class="btn-linha-buy" onclick="addToCart(this.closest('[data-product-id]').dataset.productId, this.closest('.linha-card').querySelector('.linha-card-name').textContent, this.closest('.linha-card').querySelector('.linha-card-price').textContent, this.closest('.linha-card').querySelector('img').src)">Comprar</button>
+                    <button class="btn-linha-wish" onclick="toggleWish(this)" aria-label="Adicionar à wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="linha-card retro h-100" data-product-id="prod-emblema-alfa">
+              <span class="linha-badge retro">Retrô</span>
+              <div class="linha-card-img"><img src="img/EmblemaOriginalAlfaRomeo.png" alt="Emblema" loading="lazy"></div>
+              <div class="linha-card-body">
+                <p class="linha-card-cat">Identidade Visual</p>
+                <h3 class="linha-card-name">Emblema Original Alfa Romeo</h3>
+                <div class="linha-card-compat"><i class="bi bi-check-circle-fill"></i>Alfa Romeo GTV · Spider</div>
+                <div class="linha-card-foot">
+                  <span class="linha-card-price">R$ 430</span>
+                  <div class="linha-card-btns">
+                    <button class="btn-linha-buy" onclick="addToCart(this.closest('[data-product-id]').dataset.productId, this.closest('.linha-card').querySelector('.linha-card-name').textContent, this.closest('.linha-card').querySelector('.linha-card-price').textContent, this.closest('.linha-card').querySelector('img').src)">Comprar</button>
+                    <button class="btn-linha-wish" onclick="toggleWish(this)" aria-label="Adicionar à wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="linha-card retro h-100" data-product-id="prod-farol-vintage">
+              <span class="linha-badge retro">Raro</span>
+              <div class="linha-card-img"><img src="img/farol-vintage-restaurado.png" alt="Farol Vintage" loading="lazy"></div>
+              <div class="linha-card-body">
+                <p class="linha-card-cat">Iluminação</p>
+                <h3 class="linha-card-name">Farol Vintage Restaurado</h3>
+                <div class="linha-card-compat"><i class="bi bi-check-circle-fill"></i>Opala · Dodge Dart</div>
+                <div class="linha-card-foot">
+                  <span class="linha-card-price">R$ 1.240</span>
+                  <div class="linha-card-btns">
+                    <button class="btn-linha-buy" onclick="addToCart(this.closest('[data-product-id]').dataset.productId, this.closest('.linha-card').querySelector('.linha-card-name').textContent, this.closest('.linha-card').querySelector('.linha-card-price').textContent, this.closest('.linha-card').querySelector('img').src)">Comprar</button>
+                    <button class="btn-linha-wish" onclick="toggleWish(this)" aria-label="Adicionar à wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /panel-retro -->
+
+      <!-- ─ PAINEL: LINHA PREMIUM ─ -->
+      <div class="linha-panel" id="panel-premium">
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="linha-card premium h-100" data-product-id="prod-volante-madeira">
+              <span class="linha-badge premium">Premium</span>
+              <div class="linha-card-img"><img src="img/emblema-garage-x-metal.png" alt="Emblema" loading="lazy"></div>
+              <div class="linha-card-body">
+                <p class="linha-card-cat">Interior Premium</p>
+                <h3 class="linha-card-name">Volante Madeira & Couro</h3>
+                <div class="linha-card-compat"><i class="bi bi-check-circle-fill"></i>Universal · Adaptável</div>
+                <div class="linha-card-foot">
+                  <span class="linha-card-price">R$ 1.160</span>
+                  <div class="linha-card-btns">
+                    <button class="btn-linha-buy" onclick="addToCart(this.closest('[data-product-id]').dataset.productId, this.closest('.linha-card').querySelector('.linha-card-name').textContent, this.closest('.linha-card').querySelector('.linha-card-price').textContent, this.closest('.linha-card').querySelector('img').src)">Comprar</button>
+                    <button class="btn-linha-wish" onclick="toggleWish(this)" aria-label="Adicionar à wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="linha-card premium h-100" data-product-id="prod-grade-cromada">
+              <span class="linha-badge premium">Premium</span>
+              <div class="linha-card-img"><img src="img/painel-instrumentos-classico.png" alt="Grade Frontal" loading="lazy"></div>
+              <div class="linha-card-body">
+                <p class="linha-card-cat">Cromados</p>
+                <h3 class="linha-card-name">Grade Frontal Cromada</h3>
+                <div class="linha-card-compat"><i class="bi bi-check-circle-fill"></i>Chevette · Opala</div>
+                <div class="linha-card-foot">
+                  <span class="linha-card-price">R$ 3.990</span>
+                  <div class="linha-card-btns">
+                    <button class="btn-linha-buy" onclick="addToCart(this.closest('[data-product-id]').dataset.productId, this.closest('.linha-card').querySelector('.linha-card-name').textContent, this.closest('.linha-card').querySelector('.linha-card-price').textContent, this.closest('.linha-card').querySelector('img').src)">Comprar</button>
+                    <button class="btn-linha-wish" onclick="toggleWish(this)" aria-label="Adicionar à wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="linha-card premium h-100" data-product-id="prod-roda-magnesio">
+              <span class="linha-badge premium">Exclusivo</span>
+              <div class="linha-card-img"><img src="img/roda-esportiva-retro-magnesium.png" alt="Roda" loading="lazy"></div>
+              <div class="linha-card-body">
+                <p class="linha-card-cat">Rodas</p>
+                <h3 class="linha-card-name">Roda Esportiva Magnésio</h3>
+                <div class="linha-card-compat"><i class="bi bi-check-circle-fill"></i>Camaro · Maverick</div>
+                <div class="linha-card-foot">
+                  <span class="linha-card-price">R$ 2.800</span>
+                  <div class="linha-card-btns">
+                    <button class="btn-linha-buy" onclick="addToCart(this.closest('[data-product-id]').dataset.productId, this.closest('.linha-card').querySelector('.linha-card-name').textContent, this.closest('.linha-card').querySelector('.linha-card-price').textContent, this.closest('.linha-card').querySelector('img').src)">Comprar</button>
+                    <button class="btn-linha-wish" onclick="toggleWish(this)" aria-label="Adicionar à wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="linha-card premium h-100" data-product-id="prod-painel-retificado">
+              <span class="linha-badge premium">Premium</span>
+              <div class="linha-card-img"><img src="img/relogio-painel-vintage-esportivo.png" alt="Painel" loading="lazy"></div>
+              <div class="linha-card-body">
+                <p class="linha-card-cat">Instrumentação</p>
+                <h3 class="linha-card-name">Painel de Instrumentos Retificado</h3>
+                <div class="linha-card-compat"><i class="bi bi-check-circle-fill"></i>Opala · Camaro</div>
+                <div class="linha-card-foot">
+                  <span class="linha-card-price">R$ 4.500</span>
+                  <div class="linha-card-btns">
+                    <button class="btn-linha-buy" onclick="addToCart(this.closest('[data-product-id]').dataset.productId, this.closest('.linha-card').querySelector('.linha-card-name').textContent, this.closest('.linha-card').querySelector('.linha-card-price').textContent, this.closest('.linha-card').querySelector('img').src)">Comprar</button>
+                    <button class="btn-linha-wish" onclick="toggleWish(this)" aria-label="Adicionar à wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /panel-premium -->
+
+      <!-- ─ PAINEL: LINHA ESPORTIVA ─ -->
+      <div class="linha-panel" id="panel-sport">
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="linha-card sport h-100" data-product-id="prod-filtro-performance">
+              <span class="linha-badge sport">Sport</span>
+              <div class="linha-card-img"><img src="img/farol-vintage-restaurado.png" alt="Filtro" loading="lazy"></div>
+              <div class="linha-card-body">
+                <p class="linha-card-cat">Performance</p>
+                <h3 class="linha-card-name">Filtro Ar Alta Performance</h3>
+                <div class="linha-card-compat"><i class="bi bi-check-circle-fill"></i>Universal · V8 · V6</div>
+                <div class="linha-card-foot">
+                  <span class="linha-card-price">R$ 680</span>
+                  <div class="linha-card-btns">
+                    <button class="btn-linha-buy" onclick="addToCart(this.closest('[data-product-id]').dataset.productId, this.closest('.linha-card').querySelector('.linha-card-name').textContent, this.closest('.linha-card').querySelector('.linha-card-price').textContent, this.closest('.linha-card').querySelector('img').src)">Comprar</button>
+                    <button class="btn-linha-wish" onclick="toggleWish(this)" aria-label="Adicionar à wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="linha-card sport h-100" data-product-id="prod-escape-inox">
+              <span class="linha-badge sport">Sport</span>
+              <div class="linha-card-img"><img src="img/emblema-garage-x-metal.png" alt="Escape" loading="lazy"></div>
+              <div class="linha-card-body">
+                <p class="linha-card-cat">Performance</p>
+                <h3 class="linha-card-name">Sistema de Escape Inox</h3>
+                <div class="linha-card-compat"><i class="bi bi-check-circle-fill"></i>Camaro · Dodge Dart</div>
+                <div class="linha-card-foot">
+                  <span class="linha-card-price">R$ 2.799</span>
+                  <div class="linha-card-btns">
+                    <button class="btn-linha-buy" onclick="addToCart(this.closest('[data-product-id]').dataset.productId, this.closest('.linha-card').querySelector('.linha-card-name').textContent, this.closest('.linha-card').querySelector('.linha-card-price').textContent, this.closest('.linha-card').querySelector('img').src)">Comprar</button>
+                    <button class="btn-linha-wish" onclick="toggleWish(this)" aria-label="Adicionar à wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="linha-card sport h-100" data-product-id="prod-farol-angel">
+              <span class="linha-badge sport">Sport</span>
+              <div class="linha-card-img"><img src="img/painel-instrumentos-classico.png" alt="Faróis" loading="lazy"></div>
+              <div class="linha-card-body">
+                <p class="linha-card-cat">Iluminação</p>
+                <h3 class="linha-card-name">Faróis Angel Eyes Retrô</h3>
+                <div class="linha-card-compat"><i class="bi bi-check-circle-fill"></i>Maverick · Opala</div>
+                <div class="linha-card-foot">
+                  <span class="linha-card-price">R$ 1.590</span>
+                  <div class="linha-card-btns">
+                    <button class="btn-linha-buy" onclick="addToCart(this.closest('[data-product-id]').dataset.productId, this.closest('.linha-card').querySelector('.linha-card-name').textContent, this.closest('.linha-card').querySelector('.linha-card-price').textContent, this.closest('.linha-card').querySelector('img').src)">Comprar</button>
+                    <button class="btn-linha-wish" onclick="toggleWish(this)" aria-label="Adicionar à wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="linha-card sport h-100" data-product-id="prod-kit-suspensao">
+              <span class="linha-badge sport">Racing</span>
+              <div class="linha-card-img"><img src="img/roda-esportiva-retro-magnesium.png" alt="Suspensão" loading="lazy"></div>
+              <div class="linha-card-body">
+                <p class="linha-card-cat">Performance</p>
+                <h3 class="linha-card-name">Kit Suspensão Esportiva</h3>
+                <div class="linha-card-compat"><i class="bi bi-check-circle-fill"></i>Camaro · Maverick</div>
+                <div class="linha-card-foot">
+                  <span class="linha-card-price">R$ 3.200</span>
+                  <div class="linha-card-btns">
+                    <button class="btn-linha-buy" onclick="addToCart(this.closest('[data-product-id]').dataset.productId, this.closest('.linha-card').querySelector('.linha-card-name').textContent, this.closest('.linha-card').querySelector('.linha-card-price').textContent, this.closest('.linha-card').querySelector('img').src)">Comprar</button>
+                    <button class="btn-linha-wish" onclick="toggleWish(this)" aria-label="Adicionar à wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /panel-sport -->
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       CATEGORIAS
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="categories">
+    <div class="container">
+      <span class="section-label">Navegue por segmento</span>
+      <h2 class="section-title">CATEGORIAS</h2>
+      <div class="divider-red"></div>
+    </div>
+
+    <div class="container">
+      <div class="cat-grid">
+        <div class="cat-card cat-wide" style="aspect-ratio:16/7">
+          <div class="cat-bg"></div>
+          <div class="cat-pattern"></div>
+          <div class="cat-icon"><i class="bi bi-gear-wide-connected"></i></div>
+          <div class="cat-content">
+            <p class="cat-name">RESTAURAÇÃO CLÁSSICA</p>
+            <p class="cat-count">148 itens</p>
+            <a href="#" class="cat-link">Ver categoria</a>
+          </div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-bg"></div><div class="cat-pattern"></div>
+          <div class="cat-icon"><i class="bi bi-speedometer2"></i></div>
+          <div class="cat-content">
+            <p class="cat-name">PERFORMANCE</p><p class="cat-count">94 itens</p>
+            <a href="#" class="cat-link">Ver categoria</a>
+          </div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-bg"></div><div class="cat-pattern"></div>
+          <div class="cat-icon"><i class="bi bi-brilliance"></i></div>
+          <div class="cat-content">
+            <p class="cat-name">INTERIOR PREMIUM</p><p class="cat-count">67 itens</p>
+            <a href="#" class="cat-link">Ver categoria</a>
+          </div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-bg"></div><div class="cat-pattern"></div>
+          <div class="cat-icon"><i class="bi bi-stars"></i></div>
+          <div class="cat-content">
+            <p class="cat-name">CROMADOS</p><p class="cat-count">112 itens</p>
+            <a href="#" class="cat-link">Ver categoria</a>
+          </div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-bg"></div><div class="cat-pattern"></div>
+          <div class="cat-icon"><i class="bi bi-lightbulb"></i></div>
+          <div class="cat-content">
+            <p class="cat-name">ILUMINAÇÃO RETRÔ</p><p class="cat-count">53 itens</p>
+            <a href="#" class="cat-link">Ver categoria</a>
+          </div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-bg"></div><div class="cat-pattern"></div>
+          <div class="cat-icon"><i class="bi bi-collection"></i></div>
+          <div class="cat-content">
+            <p class="cat-name">COLECIONÁVEIS</p><p class="cat-count">39 itens</p>
+            <a href="#" class="cat-link">Ver categoria</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PRODUTOS EM DESTAQUE — Cards com altura uniforme (UX: cards consistentes)
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="featured">
+    <div class="container">
+      <div class="featured-header">
+        <div>
+          <span class="section-label">Seleção da curadoria</span>
+          <h2 class="section-title">BEST SELLERS</h2>
+          <div class="divider-red mb-0"></div>
+        </div>
+        <a href="#" class="btn-gx-ghost">Ver todos</a>
+      </div>
+
+      <div class="row g-3">
+        <!-- Produto 1 -->
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="prod-card h-100" data-product-id="prod-kit-carburador-duplo">
+            <span class="prod-badge new">Novo</span>
+            <span class="prod-compat"><i class="bi bi-check-circle-fill"></i>Opala · Maverick</span>
+            <div class="prod-img-wrap">
+              <img src="img/carburador_duplo.png" alt="Kit Motor Clássico">
+              <div class="prod-overlay">
+                <button class="prod-overlay-btn"
+                  onclick="openQuickView('Kit Carburador Duplo','Restauração','R$ 2.349','Compatível com Opala 4.1, Maverick V8 e Ford F100. Carburador duplo Weber 40 DCOE com kit de revisão completo.','img/carburador_duplo.png','prod-kit-carburador-duplo')">
+                  Ver Detalhes
+                </button>
+              </div>
+            </div>
+            <div class="prod-info">
+              <p class="prod-brand">Restauração</p>
+              <h3 class="prod-name">Kit Carburador Duplo</h3>
+              <div class="prod-compat-tags">
+                <span class="prod-compat-tag">Opala</span>
+                <span class="prod-compat-tag">Maverick</span>
+                <span class="prod-compat-tag">F100</span>
+              </div>
+              <div class="prod-prices">
+                <span class="prod-price-old">R$ 2.899</span>
+                <span class="prod-price-new">R$ 2.349</span>
+              </div>
+              <div class="prod-actions">
+                <!-- Botão grande e contrastado (UX: botões grandes) -->
+                <button class="prod-btn-buy" onclick="addToCart('prod-kit-carburador-duplo','Kit Carburador Duplo','R$ 2.349','img/carburador_duplo.png')"><i class="bi bi-bag me-1"></i>Comprar</button>
+                <button class="prod-btn-wish" onclick="toggleWish(this)" aria-label="Adicionar à wishlist"><i class="bi bi-heart"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produto 2 -->
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="prod-card h-100" data-product-id="prod-volante-madeira-bs">
+            <span class="prod-badge sale">–20%</span>
+            <span class="prod-compat"><i class="bi bi-check-circle-fill"></i>Fusca · Kombi</span>
+            <div class="prod-img-wrap" style="background:#1a1a1a">
+              <img src="img/volante_madeira.png" alt="Volante Esportivo">
+              <div class="prod-overlay">
+                <button class="prod-overlay-btn"
+                  onclick="openQuickView('Volante Madeira & Couro','Interior Premium','R$ 1.160','Volante estilo retrô com aro em madeira e pegador em couro natural.','img/volante_madeira.png','prod-volante-madeira-bs')">
+                  Ver Detalhes
+                </button>
+              </div>
+            </div>
+            <div class="prod-info">
+              <p class="prod-brand">Interior Premium</p>
+              <h3 class="prod-name">Volante Madeira & Couro</h3>
+              <div class="prod-compat-tags">
+                <span class="prod-compat-tag">Fusca</span>
+                <span class="prod-compat-tag">Kombi</span>
+                <span class="prod-compat-tag">Variant</span>
+              </div>
+              <div class="prod-prices">
+                <span class="prod-price-old">R$ 1.450</span>
+                <span class="prod-price-new">R$ 1.160</span>
+              </div>
+              <div class="prod-actions">
+                <button class="prod-btn-buy" onclick="showToast('Adicionado ao carrinho')">
+                  <i class="bi bi-bag me-1"></i>Comprar
+                </button>
+                <button class="prod-btn-wish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produto 3 -->
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="prod-card h-100" data-product-id="prod-escape-inox-bs">
+            <div class="prod-img-wrap" style="background:#0e0e0e">
+              <img src="img/escape_inox.png" alt="Escape Esportivo">
+              <div class="prod-overlay">
+                <button class="prod-overlay-btn"
+                  onclick="openQuickView('Sistema de Escape Inox','Performance','R$ 2.799','Escape esportivo em inox polido com ronco calculado. Aumenta torque e potência.','img/escape_inox.png','prod-escape-inox-bs')">
+                  Ver Detalhes
+                </button>
+              </div>
+            </div>
+            <div class="prod-info">
+              <p class="prod-brand">Performance</p>
+              <h3 class="prod-name">Sistema de Escape Inox</h3>
+              <div class="prod-compat-tags">
+                <span class="prod-compat-tag">Camaro</span>
+                <span class="prod-compat-tag">Dodge Dart</span>
+              </div>
+              <div class="prod-prices">
+                <span class="prod-price-old">R$ 3.200</span>
+                <span class="prod-price-new">R$ 2.799</span>
+              </div>
+              <div class="prod-actions">
+                <button class="prod-btn-buy" onclick="showToast('Adicionado ao carrinho')">
+                  <i class="bi bi-bag me-1"></i>Comprar
+                </button>
+                <button class="prod-btn-wish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produto 4 -->
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="prod-card h-100" data-product-id="prod-grade-frontal-bs">
+            <span class="prod-badge rare"><i class="bi bi-diamond me-1"></i>Raro</span>
+            <div class="prod-img-wrap" style="background:#12100a">
+              <img src="img/grade.png" alt="Grade Cromada">
+              <div class="prod-overlay">
+                <button class="prod-overlay-btn"
+                  onclick="openQuickView('Grade Frontal Cromada','Cromados','R$ 3.990','Grade frontal original cromada, restaurada à mão. Peça rara com procedência verificada.','img/grade.png','prod-grade-frontal-bs')">
+                  Ver Detalhes
+                </button>
+              </div>
+            </div>
+            <div class="prod-info">
+              <p class="prod-brand">Cromados Raros</p>
+              <h3 class="prod-name">Grade Frontal Cromada</h3>
+              <div class="prod-compat-tags">
+                <span class="prod-compat-tag">Chevette</span>
+              </div>
+              <div class="prod-prices">
+                <span class="prod-price-old">R$ 4.800</span>
+                <span class="prod-price-new">R$ 3.990</span>
+              </div>
+              <div class="prod-actions">
+                <button class="prod-btn-buy" onclick="showToast('Adicionado ao carrinho')">
+                  <i class="bi bi-bag me-1"></i>Comprar
+                </button>
+                <button class="prod-btn-wish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       CONFIANÇA TÉCNICA (UX: seção de confiança — compat, garantia, suporte)
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="trust-section">
+    <div class="container">
+      <div class="text-center mb-0">
+        <span class="section-label">Por que comprar aqui</span>
+        <h2 class="section-title text-center">NOSSA GARANTIA</h2>
+        <div class="divider-red mx-auto"></div>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon"><i class="bi bi-patch-check"></i></div>
+          <h3 class="trust-title">Peças Testadas e Curadas</h3>
+          <p class="trust-desc">Cada peça passa por avaliação técnica antes de entrar no catálogo. Nossos especialistas verificam procedência, condição e compatibilidade.</p>
+          <span class="trust-tag">Verificação técnica</span>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><i class="bi bi-geo-alt"></i></div>
+          <h3 class="trust-title">Origem Transparente</h3>
+          <p class="trust-desc">Informamos a procedência de cada peça: nacional, importada, original ou restaurada. Você decide com base em dados reais.</p>
+          <span class="trust-tag">Rastreabilidade total</span>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><i class="bi bi-headset"></i></div>
+          <h3 class="trust-title">Suporte Especializado</h3>
+          <p class="trust-desc">Nossa equipe é formada por entusiastas de clássicos. Tire dúvidas de instalação, compatibilidade e manutenção com quem entende.</p>
+          <span class="trust-tag">Atendimento técnico</span>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><i class="bi bi-arrow-repeat"></i></div>
+          <h3 class="trust-title">30 Dias para Devolver</h3>
+          <p class="trust-desc">Se a peça não encaixar ou não atender sua expectativa, devolução sem burocracia. Simples e direto.</p>
+          <span class="trust-tag">Sem complicação</span>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><i class="bi bi-box-seam"></i></div>
+          <h3 class="trust-title">Embalagem Técnica</h3>
+          <p class="trust-desc">Peças delicadas, cromadas e raras chegam com embalagem especial: espumas, caixas reforçadas e lacre de integridade.</p>
+          <span class="trust-tag">Proteção garantida</span>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><i class="bi bi-credit-card"></i></div>
+          <h3 class="trust-title">Parcelamento Sem Juros</h3>
+          <p class="trust-desc">Parcelamos em até 12x sem juros no cartão. Investir no seu clássico nunca foi tão acessível.</p>
+          <span class="trust-tag">Até 12x sem juros</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       CARROS COMPATÍVEIS
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="compat-section">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end">
+        <div>
+          <span class="section-label">Peças para os ícones</span>
+          <h2 class="section-title">CARROS ATENDIDOS</h2>
+          <div class="divider-red mb-0"></div>
+        </div>
+        <a href="#" class="btn-gx-ghost d-none d-md-inline-block">Ver todos</a>
+      </div>
+      <div class="compat-grid">
+        <a href="#" class="compat-chip" data-modelo="Opala" data-marca="Chevrolet"><i class="bi bi-car-front-fill"></i><div><div class="compat-chip-name">OPALA</div><div class="compat-chip-count">68 peças</div></div></a>
+        <a href="#" class="compat-chip" data-modelo="Fusca" data-marca="Volkswagen"><i class="bi bi-car-front-fill"></i><div><div class="compat-chip-name">FUSCA</div><div class="compat-chip-count">52 peças</div></div></a>
+        <a href="#" class="compat-chip" data-modelo="Maverick" data-marca="Ford"><i class="bi bi-car-front-fill"></i><div><div class="compat-chip-name">MAVERICK</div><div class="compat-chip-count">44 peças</div></div></a>
+        <a href="#" class="compat-chip" data-modelo="Camaro" data-marca="Chevrolet"><i class="bi bi-car-front-fill"></i><div><div class="compat-chip-name">CAMARO</div><div class="compat-chip-count">37 peças</div></div></a>
+        <a href="#" class="compat-chip" data-modelo="Chevette" data-marca="Chevrolet"><i class="bi bi-car-front-fill"></i><div><div class="compat-chip-name">CHEVETTE</div><div class="compat-chip-count">31 peças</div></div></a>
+        <a href="#" class="compat-chip" data-modelo="Dodge Dart" data-marca="Dodge"><i class="bi bi-car-front-fill"></i><div><div class="compat-chip-name">DODGE DART</div><div class="compat-chip-count">29 peças</div></div></a>
+        <a href="#" class="compat-chip" data-modelo="Kombi" data-marca="Volkswagen"><i class="bi bi-car-front-fill"></i><div><div class="compat-chip-name">KOMBI</div><div class="compat-chip-count">25 peças</div></div></a>
+        <a href="#" class="compat-chip" data-modelo="Variant" data-marca="Volkswagen"><i class="bi bi-car-front-fill"></i><div><div class="compat-chip-name">VARIANT</div><div class="compat-chip-count">22 peças</div></div></a>
+        <a href="#" class="compat-chip" data-modelo="Alfa Romeo GTV" data-marca="Alfa Romeo"><i class="bi bi-car-front-fill"></i><div><div class="compat-chip-name">ALFA ROMEO</div><div class="compat-chip-count">18 peças</div></div></a>
+        <a href="#" class="compat-chip"><i class="bi bi-plus-circle"></i><div><div class="compat-chip-name">VER MAIS</div><div class="compat-chip-count">+120 modelos</div></div></a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       FLUXO POR PROJETO — (UX: ajudando usuário a comprar por etapa)
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="projeto-section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Monte do zero ao acabamento</span>
+        <h2 class="section-title text-center">MONTE SEU PROJETO</h2>
+        <div class="divider-red mx-auto"></div>
+        <p class="projeto-intro">Selecione o carro e guiamos você etapa por etapa para encontrar todas as peças do seu projeto.</p>
+      </div>
+
+      <div class="projeto-steps">
+        <div class="projeto-step">
+          <div class="projeto-step-num">01</div>
+          <div class="projeto-step-icon"><i class="bi bi-car-front"></i></div>
+          <h4 class="projeto-step-title">Escolha o Modelo</h4>
+          <p class="projeto-step-desc">Selecione o carro e o ano para filtrar apenas peças compatíveis.</p>
+          <a href="#car-search" class="btn-gx-ghost btn-sm-step">Iniciar busca</a>
+        </div>
+        <div class="projeto-step-connector"><i class="bi bi-arrow-right"></i></div>
+        <div class="projeto-step">
+          <div class="projeto-step-num">02</div>
+          <div class="projeto-step-icon"><i class="bi bi-gear"></i></div>
+          <h4 class="projeto-step-title">Motor & Performance</h4>
+          <p class="projeto-step-desc">Carburadores, escapamentos, filtros e kit de alta performance.</p>
+          <a href="#categories" class="btn-gx-ghost btn-sm-step">Ver peças</a>
+        </div>
+        <div class="projeto-step-connector"><i class="bi bi-arrow-right"></i></div>
+        <div class="projeto-step">
+          <div class="projeto-step-num">03</div>
+          <div class="projeto-step-icon"><i class="bi bi-brilliance"></i></div>
+          <h4 class="projeto-step-title">Interior & Estética</h4>
+          <p class="projeto-step-desc">Volantes, painéis, tapetes, cromados e peças de identidade visual.</p>
+          <a href="#linha-section" class="btn-gx-ghost btn-sm-step">Ver peças</a>
+        </div>
+        <div class="projeto-step-connector"><i class="bi bi-arrow-right"></i></div>
+        <div class="projeto-step">
+          <div class="projeto-step-num">04</div>
+          <div class="projeto-step-icon"><i class="bi bi-patch-check"></i></div>
+          <h4 class="projeto-step-title">Finalizar & Garantia</h4>
+          <p class="projeto-step-desc">Checkout seguro, frete especializado e 30 dias de garantia.</p>
+          <a href="#trust-section" class="btn-gx-ghost btn-sm-step">Ver garantias</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       MANIFESTO
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="manifesto">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="section-label">Nossa filosofia</span>
+          <h2 class="section-title" style="margin-bottom:24px">FEITO POR<br>QUEM ENTENDE</h2>
+
+          <blockquote class="manifesto-quote">
+            "Da restauração ao detalhe final, cada peça foi escolhida para manter viva a identidade do seu clássico."
+          </blockquote>
+
+          <p class="manifesto-body">
+            A Garage X Classics nasceu da paixão por automóveis que têm história. Não vendemos apenas peças — oferecemos curadoria.
+            Cada item em nosso catálogo passou pela avaliação de especialistas em clássicos esportivos, garantindo procedência,
+            qualidade e compatibilidade.
+          </p>
+          <p class="manifesto-body" style="margin-top:16px">
+            Seleção premium, estética automotiva e suporte especializado. É assim que trabalhamos para preservar o que é raro.
+          </p>
+
+          <div class="d-flex gap-4 mt-4">
+            <div>
+              <div style="font-family:var(--font-head);font-size:2rem;color:var(--offwhite)">12<span style="color:var(--red)">+</span></div>
+              <div style="font-family:var(--font-sub);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase">Anos de mercado</div>
+            </div>
+            <div style="width:1px;background:var(--border)"></div>
+            <div>
+              <div style="font-family:var(--font-head);font-size:2rem;color:var(--offwhite)">3.2K<span style="color:var(--red)">+</span></div>
+              <div style="font-family:var(--font-sub);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase">Clientes ativos</div>
+            </div>
+            <div style="width:1px;background:var(--border)"></div>
+            <div>
+              <div style="font-family:var(--font-head);font-size:2rem;color:var(--offwhite)">500<span style="color:var(--red)">+</span></div>
+              <div style="font-family:var(--font-sub);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase">SKUs em estoque</div>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <a href="#" class="btn-gx-primary">Nossa história</a>
+          </div>
+        </div>
+
+        <div class="col-lg-5 offset-lg-1">
+          <div class="manifesto-img-wrap">
+            <div class="manifesto-img-frame"></div>
+            <img src="img/banner-promocional-pecas-esportivas.jpg" class="manifesto-img" alt="Garage X Classics">
+            <div class="manifesto-tag">
+              CURADORIA<br>PREMIUM
+              <small>DESDE 2012</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       BANNER PROMOCIONAL
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="promo-banner">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <p class="promo-label">Oferta por tempo limitado</p>
+          <h2 class="promo-headline">ATÉ 30% OFF<br>EM CROMADOS</h2>
+          <p class="promo-sub">Linha exclusiva de acabamentos cromados para clássicos esportivos. Estoque limitado.</p>
+          <a href="#" class="btn-promo">Ver Promoção</a>
+        </div>
+        <div class="col-lg-5 text-center mt-4 mt-lg-0">
+          <img src="img/roda-esportiva-retro-magnesium.png" class="promo-img img-fluid" alt="Produto em destaque">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       CARROSSEL EDITORIAL — Poucos slides, controle manual (UX: carrossel enxuto)
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="editorial-carousel">
+    <div class="container">
+      <div class="featured-header">
+        <div>
+          <span class="section-label">Chegaram agora</span>
+          <h2 class="section-title">NOVIDADES</h2>
+          <div class="divider-red mb-0"></div>
+        </div>
+        <a href="#" class="btn-gx-ghost">Ver todas</a>
+      </div>
+
+      <!-- Slide 1 -->
+      <div class="editorial-slide active" id="ed-slide-0">
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="ed-card">
+              <div class="ed-card-img">
+                <img src="img/Carburador weber.png" alt="Carburador">
+                <div class="ed-cat-tag">Restauração Clássica</div>
+              </div>
+              <div class="ed-card-body">
+                <h3 class="ed-name">Kit Carburador Weber</h3>
+                <div class="ed-compat"><i class="bi bi-check-circle-fill"></i>Opala · Maverick · F100</div>
+                <div class="ed-price">R$ 2.349</div>
+                <div class="ed-actions">
+                  <button class="btn-gx-primary ed-btn" onclick="showToast('Adicionado ao carrinho')"><i class="bi bi-bag me-1"></i>Comprar</button>
+                  <button class="btn-gx-ghost ed-btn" onclick="openQuickView('Kit Carburador Weber','Restauração','R$ 2.349','Carburador duplo Weber 40 DCOE com kit de revisão completo.','img/Carburador weber.png')">Detalhes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="ed-card">
+              <div class="ed-card-img">
+                <img src="img/farol-vintage-restaurado.png" alt="Filtro" loading="lazy">
+                <div class="ed-cat-tag">Cromados</div>
+              </div>
+              <div class="ed-card-body">
+                <h3 class="ed-name">Farol Vintage Restaurado</h3>
+                <div class="ed-compat"><i class="bi bi-check-circle-fill"></i>Fusca · Kombi · Variant</div>
+                <div class="ed-price">R$ 890</div>
+                <div class="ed-actions">
+                  <button class="btn-gx-primary ed-btn" onclick="showToast('Adicionado ao carrinho')"><i class="bi bi-bag me-1"></i>Comprar</button>
+                  <button class="btn-gx-ghost ed-btn" onclick="openQuickView('Espelhos Retrovisores Clássicos','Cromados','R$ 890','Par de espelhos retrovisores estilo anos 70, acabamento cromado polido.','img/espelhos-retrovisores-classicos.png')">Detalhes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="ed-card">
+              <div class="ed-card-img">
+                <img src="img/manopla-cambio-retro-luxo.png" alt="Manopla">
+                <div class="ed-cat-tag">Interior</div>
+              </div>
+              <div class="ed-card-body">
+                <h3 class="ed-name">Manopla de Câmbio Retro Luxo</h3>
+                <div class="ed-compat"><i class="bi bi-check-circle-fill"></i>Universal · Adaptável</div>
+                <div class="ed-price">R$ 1.240</div>
+                <div class="ed-actions">
+                  <button class="btn-gx-primary ed-btn" onclick="showToast('Adicionado ao carrinho')"><i class="bi bi-bag me-1"></i>Comprar</button>
+                  <button class="btn-gx-ghost ed-btn" onclick="openQuickView('Manopla de Câmbio Retro Luxo','Interior','R$ 1.240','Manopla em couro legítimo com borda costurada à mão.','img/manopla-cambio-retro-luxo.png')">Detalhes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /ed-slide-0 -->
+
+      <!-- Slide 2 -->
+      <div class="editorial-slide" id="ed-slide-1">
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="ed-card">
+              <div class="ed-card-img">
+                <img src="img/filtro_ar.png" alt="Filtro">
+                <div class="ed-cat-tag">Performance</div>
+              </div>
+              <div class="ed-card-body">
+                <h3 class="ed-name">Filtro Ar Alta Performance</h3>
+                <div class="ed-compat"><i class="bi bi-check-circle-fill"></i>Universal · V8 · V6</div>
+                <div class="ed-price">R$ 680</div>
+                <div class="ed-actions">
+                  <button class="btn-gx-primary ed-btn" onclick="showToast('Adicionado ao carrinho')"><i class="bi bi-bag me-1"></i>Comprar</button>
+                  <button class="btn-gx-ghost ed-btn" onclick="openQuickView('Filtro Ar Alta Performance','Performance','R$ 680','Filtro esportivo de alta vazão com pré-filtro lavável.','img/farol-vintage-restaurado.png')">Detalhes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="ed-card">
+              <div class="ed-card-img">
+                <img src="img/farol_angel.png" alt="Faróis">
+                <div class="ed-cat-tag">Iluminação</div>
+              </div>
+              <div class="ed-card-body">
+                <h3 class="ed-name">Faróis Angel Eyes Retrô</h3>
+                <div class="ed-compat"><i class="bi bi-check-circle-fill"></i>Maverick · Opala</div>
+                <div class="ed-price">R$ 1.590</div>
+                <div class="ed-actions">
+                  <button class="btn-gx-primary ed-btn" onclick="showToast('Adicionado ao carrinho')"><i class="bi bi-bag me-1"></i>Comprar</button>
+                  <button class="btn-gx-ghost ed-btn" onclick="openQuickView('Faróis Angel Eyes Retrô','Iluminação','R$ 1.590','Faróis com anel de LED para visual noturno marcante.','img/emblema-garage-x-metal.png')">Detalhes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="ed-card">
+              <div class="ed-card-img">
+                <img src="img/EmblemaOriginalAlfaRomeo.png" alt="Emblema" loading="lazy">
+                <div class="ed-cat-tag">Colecionáveis</div>
+              </div>
+              <div class="ed-card-body">
+                <h3 class="ed-name">Emblema Original Alfa Romeo</h3>
+                <div class="ed-compat"><i class="bi bi-check-circle-fill"></i>Alfa Romeo GTV · Spider</div>
+                <div class="ed-price">R$ 430</div>
+                <div class="ed-actions">
+                  <button class="btn-gx-primary ed-btn" onclick="showToast('Adicionado ao carrinho')"><i class="bi bi-bag me-1"></i>Comprar</button>
+                  <button class="btn-gx-ghost ed-btn" onclick="openQuickView('Emblema Original Alfa Romeo','Colecionáveis','R$ 430','Emblema original dos anos 70, com verificação de autenticidade.','img/painel-instrumentos-classico.png')">Detalhes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /ed-slide-1 -->
+
+      <!-- Controles do carrossel (UX: controle manual, sem auto-play agressivo) -->
+      <div class="carousel-nav-row">
+        <div class="carousel-dots" id="ed-dots">
+          <button class="carousel-dot active" onclick="goToSlide(0)"></button>
+          <button class="carousel-dot"        onclick="goToSlide(1)"></button>
+        </div>
+        <div class="carousel-arrows">
+          <button class="carousel-arrow" onclick="edPrev()"><i class="bi bi-arrow-left"></i></button>
+          <button class="carousel-arrow" onclick="edNext()"><i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       DEPOIMENTOS
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="reviews-section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">O que nossos clientes dizem</span>
+        <h2 class="section-title text-center">AVALIAÇÕES</h2>
+        <div class="divider-red mx-auto"></div>
+      </div>
+      <div class="row g-3 mt-0">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="review-card h-100">
+            <span class="review-verified"><i class="bi bi-patch-check-fill"></i>Compra verificada</span>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Recebi o kit do carburador em perfeito estado, embalagem impecável. A equipe tirou todas as dúvidas de instalação no WhatsApp. Meu Opala agradece!"</p>
+            <div class="review-author">
+              <div class="review-avatar">R</div>
+              <div>
+                <div class="review-name">Ricardo Almeida</div>
+                <div class="review-car"><i class="bi bi-car-front me-1"></i>Opala SS 1976</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="review-card h-100">
+            <span class="review-verified"><i class="bi bi-patch-check-fill"></i>Compra verificada</span>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Os espelhos retrovisores chegaram cromados com acabamento de chorar. Ficaram idênticos aos originais do meu Fusca. Nunca vi peça tão bem cuidada numa loja online."</p>
+            <div class="review-author">
+              <div class="review-avatar">M</div>
+              <div>
+                <div class="review-name">Marcos Oliveira</div>
+                <div class="review-car"><i class="bi bi-car-front me-1"></i>Fusca 1300 1972</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="review-card h-100">
+            <span class="review-verified"><i class="bi bi-patch-check-fill"></i>Compra verificada</span>
+            <div class="review-stars">★★★★☆</div>
+            <p class="review-text">"Achei o volante de madeira que procurava há mais de 2 anos. A compatibilidade com meu Maverick foi exata, como descrito. Recomendo sem hesitar para quem tem clássico."</p>
+            <div class="review-author">
+              <div class="review-avatar">A</div>
+              <div>
+                <div class="review-name">Ana Carolina</div>
+                <div class="review-car"><i class="bi bi-car-front me-1"></i>Maverick V6 1978</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       FAQ TÉCNICO — Accordion (UX: accordion para detalhes técnicos)
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="faq-section">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-4">
+          <span class="section-label">Tire suas dúvidas</span>
+          <h2 class="section-title">FAQ<br>TÉCNICO</h2>
+          <div class="divider-red"></div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8;max-width:320px">
+            Dúvidas sobre instalação, compatibilidade ou envio? Nossa equipe técnica responde com rapidez.
+          </p>
+          <a href="#" class="btn-gx-primary mt-3" style="display:inline-flex;align-items:center;gap:8px">
+            <i class="bi bi-whatsapp"></i>Falar com especialista
+          </a>
+        </div>
+
+        <!-- Accordion (UX: accordion poupa espaço, texto em blocos escaneáveis) -->
+        <div class="col-lg-8">
+          <div class="faq-item">
+            <button class="faq-question open" onclick="toggleFaq(this)">
+              Como verificar compatibilidade antes de comprar?
+              <i class="bi bi-plus-circle"></i>
+            </button>
+            <div class="faq-answer open">
+              Use nosso seletor de carro no topo da página ou consulte a aba "Compatibilidade" em cada produto. Para casos específicos, nosso suporte técnico via WhatsApp garante a indicação correta antes da compra.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Os itens cromados são originais ou restaurados?
+              <i class="bi bi-plus-circle"></i>
+            </button>
+            <div class="faq-answer">
+              Indicamos claramente em cada produto: "Original", "Restaurado" ou "Novo". Peças restauradas passam por processo de recromagem controlado e avaliação de estrutura antes de entrar no catálogo.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Qual o prazo e custo de entrega?
+              <i class="bi bi-plus-circle"></i>
+            </button>
+            <div class="faq-answer">
+              Frete grátis para compras acima de R$ 1.500. Para itens abaixo desse valor, o frete é calculado por CEP no checkout. Peças grandes ou raras são enviadas com transportadora especializada em 5 a 10 dias úteis.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Vocês oferecem suporte para instalação?
+              <i class="bi bi-plus-circle"></i>
+            </button>
+            <div class="faq-answer">
+              Sim. Nossa equipe atende via WhatsApp para tirar dúvidas de instalação, configuração e ajuste. Para projetos complexos, indicamos parceiros homologados em São Paulo e nas principais capitais.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Como funciona a política de devolução?
+              <i class="bi bi-plus-circle"></i>
+            </button>
+            <div class="faq-answer">
+              Você tem 30 dias para devolver a peça sem justificativa. Basta entrar em contato, enviar de volta na embalagem original e emitiremos o reembolso integral em até 5 dias úteis após o recebimento.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       GALERIA
+  ═══════════════════════════════════════════════════════════════ -->
+  <section id="gallery">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end">
+        <div>
+          <span class="section-label">Cultura automotiva</span>
+          <h2 class="section-title">GALERIA</h2>
+          <div class="divider-red mb-0"></div>
+        </div>
+        <a href="#" class="btn-gx-ghost d-none d-md-inline-block">Ver Instagram</a>
+      </div>
+    </div>
+
+    <div class="container-fluid px-3 mt-0">
+      <div class="gallery-grid">
+        <div class="gallery-cell"><img src="img/instagram-carro-classico-detalhe.jpg" alt="Galeria GarageX" loading="lazy"><div class="gallery-overlay"><i class="bi bi-instagram"></i></div></div>
+        <div class="gallery-cell"><img src="img/instagram-interior-luxo-vintage.jpg" alt="Galeria GarageX" loading="lazy"><div class="gallery-overlay"><i class="bi bi-instagram"></i></div></div>
+        <div class="gallery-cell"><img src="img/instagram-motor-esportivo-detalhe.jpg" alt="Galeria GarageX" loading="lazy"><div class="gallery-overlay"><i class="bi bi-instagram"></i></div></div>
+        <div class="gallery-cell"><img src="img/instagram-roda-esportiva-pneu.jpg" alt="Galeria GarageX" loading="lazy"><div class="gallery-overlay"><i class="bi bi-instagram"></i></div></div>
+        <div class="gallery-cell"><img src="img/instagram-farol-antigo-brilhando.jpg" alt="Galeria GarageX" loading="lazy"><div class="gallery-overlay"><i class="bi bi-instagram"></i></div></div>
+        <div class="gallery-cell"><img src="img/instagram-emblema-carro-antigo.jpg" alt="Galeria GarageX" loading="lazy"><div class="gallery-overlay"><i class="bi bi-instagram"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════════════ -->
+
+  <!-- ══════════════════════════════════════════════════════════════
+       OFFCANVAS — CARRINHO
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="offcanvas offcanvas-end offcanvas-gx cart-offcanvas" tabindex="-1" id="cartOffcanvas">
+    <div class="offcanvas-header">
+      <span class="navbar-brand-gx" style="padding:0;font-size:1.2rem">CARRINHO</span>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column" style="padding:0">
+      <div id="cart-items-list" style="flex:1;overflow-y:auto;padding:12px 20px">
+        <div class="cart-empty">
+          <i class="bi bi-bag" style="font-size:2.5rem;color:var(--muted)"></i>
+          <p style="color:var(--muted);font-family:var(--font-sub);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:12px">Carrinho vazio</p>
+        </div>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-subtotal-row">
+          <span style="font-family:var(--font-sub);font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase">Subtotal</span>
+          <span id="cart-subtotal" style="font-family:var(--font-head);font-size:1.4rem;color:var(--offwhite)">R$ 0</span>
+        </div>
+        <button class="btn-gx-primary w-100 mt-3" style="width:100%" onclick="showToast('Redirecionando para o checkout...')">
+          <i class="bi bi-lock me-2"></i>Finalizar Compra
+        </button>
+        <p style="font-size:10px;color:var(--muted);text-align:center;margin-top:10px;font-family:var(--font-sub)">Frete grátis acima de R$ 1.500</p>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-12 col-lg-4">
+          <div class="footer-brand">GARAGE<span>X</span> CLASSICS</div>
+          <p class="footer-tagline">
+            Curadoria premium de peças, acessórios e cultura automotiva para clássicos com alma esportiva. Da restauração ao detalhe final.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="footer-social"><i class="bi bi-twitter-x"></i></a>
+          </div>
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:10px 18px;font-family:var(--font-sub);font-size:10px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:opacity .2s"
+             onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+            <i class="bi bi-whatsapp" style="font-size:1rem"></i>Suporte Técnico
+          </a>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <p class="footer-col-title">Loja</p>
+          <ul class="footer-links">
+            <li><a href="#">Todos os produtos</a></li>
+            <li><a href="#linha-section">Linhas Visuais</a></li>
+            <li><a href="#">Performance</a></li>
+            <li><a href="#">Interior</a></li>
+            <li><a href="#">Cromados</a></li>
+            <li><a href="#">Promoções</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <p class="footer-col-title">Empresa</p>
+          <ul class="footer-links">
+            <li><a href="#">Sobre nós</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Parceiros</a></li>
+            <li><a href="#">Trabalhe conosco</a></li>
+            <li><a href="#">Contato</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <p class="footer-col-title">Fale conosco</p>
+          <div class="footer-contact-item">
+            <i class="bi bi-telephone"></i>
+            <p>(11) 99999-9999<br><span style="font-size:10px;color:var(--muted)">Seg–Sex, 9h–18h</span></p>
+          </div>
+          <div class="footer-contact-item">
+            <i class="bi bi-envelope"></i>
+            <p>contato@garagexclassics.com.br</p>
+          </div>
+          <div class="footer-contact-item">
+            <i class="bi bi-geo-alt"></i>
+            <p>São Paulo, SP</p>
+          </div>
+          <p class="footer-col-title mt-4">Newsletter</p>
+          <div class="footer-newsletter">
+            <div class="newsletter-input-wrap">
+              <input type="email" placeholder="Seu e-mail">
+              <button>Assinar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="footer-bottom">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <p class="footer-copy">© 2026 <span>Garage X Classics</span>. Todos os direitos reservados.</p>
+          <div class="footer-bottom-links">
+            <a href="#">Privacidade</a>
+            <a href="#">Termos</a>
+            <a href="#">Rastreio</a>
+            <a href="#">Devoluções</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       WHATSAPP FLUTUANTE
+  ═══════════════════════════════════════════════════════════════ -->
+  <a href="https://wa.me/5511999999999" target="_blank" id="whatsapp-float">
+    <i class="bi bi-whatsapp"></i>
+    <span class="wa-text">Suporte Técnico</span>
+  </a>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       TOAST
+  ═══════════════════════════════════════════════════════════════ -->
+  <div id="toast-container">
+    <div class="gx-toast" id="main-toast">
+      <i class="bi bi-check-circle-fill"></i>
+      <span id="toast-msg">Adicionado à lista</span>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       MODAL QUICK VIEW (UX: modal de visualização rápida sem sair da página)
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="modal fade modal-gx" id="quickViewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">DETALHES DO PRODUTO</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-0">
+            <div class="col-md-5">
+              <div class="modal-prod-img">
+                <img id="modal-img" src="" alt="" style="max-height:220px;object-fit:contain">
+              </div>
+            </div>
+            <div class="col-md-7">
+              <div class="modal-prod-info">
+                <p class="modal-prod-cat"  id="modal-cat"></p>
+                <h3 class="modal-prod-name" id="modal-name"></h3>
+                <p class="modal-prod-desc"  id="modal-desc"></p>
+                <div class="modal-prod-compat">
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span id="modal-compat">Compatibilidade verificada</span>
+                </div>
+                <div class="modal-prod-price" id="modal-price"></div>
+                <div class="modal-actions">
+                  <button class="btn-gx-primary"
+                    onclick="showToast('Adicionado ao carrinho'); bootstrap.Modal.getInstance(document.getElementById('quickViewModal')).hide()">
+                    <i class="bi bi-bag me-2"></i>Comprar agora
+                  </button>
+                  <button id="modal-wish-btn" class="btn-gx-ghost" onclick="toggleWishFromModal()"><i class="bi bi-heart me-2"></i>Wishlist</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       MODAL LIGHTBOX — Galeria
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="modal fade modal-gx" id="galleryLightbox" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content" style="background:#0a0a0a;border:1px solid var(--border)">
+        <div class="modal-header" style="border-bottom:1px solid var(--border)">
+          <span style="font-family:var(--font-sub);font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase">Galeria</span>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center" style="padding:24px">
+          <img id="lightbox-img" src="" alt="" style="max-width:100%;max-height:75vh;object-fit:contain;border-radius:4px">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+
+  <!-- Filtro mobile offcanvas -->
+  <script>
+    function filterMobile(linha, btn) {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      // Clica na aba correspondente
+      const tab = document.querySelector(`.linha-tab[data-tab="${linha}"]`);
+      if (tab) tab.click();
+    }
+  </script>
+
+</body>
+</html>
